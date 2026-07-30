@@ -1,0 +1,18 @@
+{
+	"node": "n8n-nodes-renidly.renidly",
+	"nodeVersion": "1.0",
+	"codexVersion": "1.0",
+	"categories": ["Data & Storage", "Sales", "Marketing"],
+	"resources": {
+		"credentialDocumentation": [
+			{
+				"url": "https://renidly.com/docs/authentication"
+			}
+		],
+		"primaryDocumentation": [
+			{
+				"url": "https://renidly.com/docs"
+			}
+		]
+	}
+}

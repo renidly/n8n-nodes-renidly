@@ -1,0 +1,65 @@
+# Publishes this n8n community node package to npm on every version tag push.
+#
+# Starting May 1 2026, n8n requires all community nodes submitted for
+# verification to be published via GitHub Actions with npm provenance
+# statements. This workflow satisfies that requirement. Provenance lets anyone
+# cryptographically verify that a package was built by this exact workflow,
+# from this exact repository and commit.
+#
+# ─── PREREQUISITES ─────────────────────────────────────────────────────────────
+# @n8n/node-cli >= 0.23.0 is required (provenance flag in `npm run release`).
+#   npm list @n8n/node-cli
+#   npm install --save-dev @n8n/node-cli@latest
+#
+# ─── ONE-TIME SETUP ────────────────────────────────────────────────────────────
+# Option A — OIDC Trusted Publishing (recommended, no long-lived secrets):
+#   npmjs.com -> package settings -> Publish access -> Trusted Publishers ->
+#   Add a publisher -> GitHub Actions with:
+#     Repository owner: renidly
+#     Repository name:  n8n-nodes-renidly
+#     Workflow name:    publish.yml
+#   Leave NPM_TOKEN unset; GitHub's OIDC token is used instead.
+#
+# Option B — npm Automation Token (fallback):
+#   Create a granular token scoped to this package, then add it as the
+#   NPM_TOKEN repository secret.
+#
+# ─── RELEASE PROCESS ───────────────────────────────────────────────────────────
+# Locally: `npm run release` — lints, builds, bumps version, tags, and pushes,
+# which triggers this workflow to publish to npm.
+
+name: Publish
+
+on:
+  push:
+    tags:
+      - '*.*.*'
+
+jobs:
+  publish:
+    name: Publish to npm
+    runs-on: ubuntu-latest
+
+    permissions:
+      # Required to mint an OIDC token for npm provenance attestation.
+      id-token: write
+      contents: read
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 'lts/*'
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Release
+        run: |
+          [ -n "$NPM_TOKEN" ] && npm config set //registry.npmjs.org/:_authToken "$NPM_TOKEN"
+          npm run release
+        env:
+          NPM_TOKEN: ${{ secrets.NPM_TOKEN }}
