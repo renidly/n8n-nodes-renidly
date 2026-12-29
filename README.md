@@ -20,6 +20,11 @@ On self-hosted n8n: **Settings → Community Nodes → Install**, then enter `n8
 - **Find by Profile URL** — find a work email from a professional profile URL
 - **Reverse Lookup** — resolve the person and company behind a business email
 - **Get Prospects** — page emails already known for a company domain
+- **Find Executives** — find the CEO, founder, CFO and other leaders of a company, with their work email
+
+### Phone
+- **Find** — find a person's phone numbers from a profile URL or username
+- **Reverse Lookup** — resolve the person behind a phone number
 
 ### Person (cleaned, deduplicated records)
 - **Get** — retrieve one record by ID or public handle
@@ -29,6 +34,9 @@ On self-hosted n8n: **Settings → Community Nodes → Install**, then enter `n8
 - **Get** — retrieve one company by ID or public slug
 - **Search** — filter companies by name, industry, headcount, and location
 - **Get Employees** — list people who work (or worked) at a company
+- **Get Headcount History** — employees, hires and departures for each month since 2010
+- **Get Talent Flows** — where people go when they leave, and where hires come from
+- **Get Workforce Metrics** — size, growth, hiring, attrition and a layoff signal
 
 ### Discover (keyword prospecting)
 - **Search People** — find professionals by keyword and filters

@@ -52,6 +52,48 @@ export const companyDescription: INodeProperties[] = [
 					...UNWRAP,
 				},
 			},
+			{
+				name: 'Get Headcount History',
+				value: 'headcount',
+				action: 'Get the monthly headcount of a company',
+				description: 'Employees, hires and departures for each month since 2010',
+				routing: {
+					request: {
+						method: 'GET',
+						url: '/api/data/v1/companies/headcount',
+						qs: { slug: '={{$parameter.slug}}', by: '={{$parameter.by}}' },
+					},
+					...UNWRAP,
+				},
+			},
+			{
+				name: 'Get Talent Flows',
+				value: 'talentFlows',
+				action: 'Get where people at a company go and come from',
+				description: 'Companies that people left for, or were hired from',
+				routing: {
+					request: {
+						method: 'GET',
+						url: '/api/data/v1/companies/talent-flows',
+						qs: { slug: '={{$parameter.slug}}', direction: '={{$parameter.direction}}' },
+					},
+					...UNWRAP,
+				},
+			},
+			{
+				name: 'Get Workforce Metrics',
+				value: 'workforce',
+				action: 'Get the workforce metrics of a company',
+				description: 'Size, growth, hiring, attrition and a layoff signal',
+				routing: {
+					request: {
+						method: 'GET',
+						url: '/api/data/v1/companies/workforce',
+						qs: { slug: '={{$parameter.slug}}' },
+					},
+					...UNWRAP,
+				},
+			},
 		],
 		default: 'get',
 	},
@@ -72,9 +114,64 @@ export const companyDescription: INodeProperties[] = [
 		type: 'string',
 		default: '',
 		placeholder: 'stripe',
+		description: 'The public company slug. Provide this or an ID.',
+		displayOptions: { show: { resource: ['company'], operation: ['get'] } },
+	},
+	{
+		displayName: 'Slug',
+		name: 'slug',
+		type: 'string',
+		default: '',
+		placeholder: 'stripe',
 		description: 'The public company slug',
-		displayOptions: { show: { resource: ['company'], operation: ['get', 'employees'] } },
+		displayOptions: {
+			show: {
+				resource: ['company'],
+				operation: ['employees', 'headcount', 'talentFlows', 'workforce'],
+			},
+		},
 		required: true,
+	},
+
+	// ─── Workforce ───────────────────────────────────────────────────────────
+	{
+		displayName: 'Split By',
+		name: 'by',
+		type: 'options',
+		default: 'total',
+		options: [
+			{ name: 'Country', value: 'country' },
+			{ name: 'Department', value: 'department' },
+			{ name: 'Seniority', value: 'seniority' },
+			{ name: 'Total', value: 'total' },
+		],
+		displayOptions: { show: { resource: ['company'], operation: ['headcount'] } },
+	},
+	{
+		displayName: 'From Month',
+		name: 'from',
+		type: 'string',
+		default: '',
+		placeholder: '2025-01',
+		description: 'First month, as YYYY-MM. Leave empty for the last 24 months.',
+		displayOptions: { show: { resource: ['company'], operation: ['headcount'] } },
+		routing: { send: { type: 'query', property: 'from', value: '={{$value || undefined}}' } },
+	},
+	{
+		displayName: 'Direction',
+		name: 'direction',
+		type: 'options',
+		default: 'out',
+		options: [
+			{
+				name: 'Closest Companies',
+				value: 'both',
+				description: 'Companies it trades people with both ways',
+			},
+			{ name: 'Where Hires Come From', value: 'in' },
+			{ name: 'Where Leavers Go', value: 'out' },
+		],
+		displayOptions: { show: { resource: ['company'], operation: ['talentFlows'] } },
 	},
 
 	// ─── Search ──────────────────────────────────────────────────────────────

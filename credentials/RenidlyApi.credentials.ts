@@ -11,7 +11,7 @@ export class RenidlyApi implements ICredentialType {
 
 	displayName = 'Renidly API';
 
-	icon: Icon = 'file:../icons/ico.svg';
+	icon: Icon = { light: 'file:../icons/renidly.svg', dark: 'file:../icons/renidly.dark.svg' };
 
 	documentationUrl = 'https://renidly.com/docs/authentication';
 

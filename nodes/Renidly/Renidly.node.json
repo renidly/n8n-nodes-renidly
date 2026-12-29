@@ -2,7 +2,7 @@
 	"node": "n8n-nodes-renidly.renidly",
 	"nodeVersion": "1.0",
 	"codexVersion": "1.0",
-	"categories": ["Data & Storage", "Sales", "Marketing"],
+	"categories": ["Data & Storage", "Sales", "Marketing & Content"],
 	"resources": {
 		"credentialDocumentation": [
 			{

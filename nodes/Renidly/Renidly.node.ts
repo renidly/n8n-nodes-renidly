@@ -7,16 +7,17 @@ import { discoverDescription } from './resources/discover';
 import { jobChangeDescription } from './resources/jobChange';
 import { livePersonDescription } from './resources/livePerson';
 import { liveCompanyDescription } from './resources/liveCompany';
+import { phoneDescription } from './resources/phone';
 
 export class Renidly implements INodeType {
 	description: INodeTypeDescription = {
 		displayName: 'Renidly',
 		name: 'renidly',
-		icon: 'file:../../icons/ico.svg',
+		icon: { light: 'file:../../icons/renidly.svg', dark: 'file:../../icons/renidly.dark.svg' },
 		group: ['transform'],
 		version: 1,
 		subtitle: '={{$parameter["operation"] + ": " + $parameter["resource"]}}',
-		description: 'Enrich, search, and verify B2B people, companies, and business email with Renidly',
+		description: 'Enrich, search, and verify B2B people, companies, emails, and phones with Renidly',
 		defaults: {
 			name: 'Renidly',
 		},
@@ -50,6 +51,7 @@ export class Renidly implements INodeType {
 					{ name: 'Live Company', value: 'liveCompany' },
 					{ name: 'Live Person', value: 'livePerson' },
 					{ name: 'Person', value: 'person' },
+					{ name: 'Phone', value: 'phone' },
 				],
 				default: 'email',
 			},
@@ -61,6 +63,7 @@ export class Renidly implements INodeType {
 			...jobChangeDescription,
 			...livePersonDescription,
 			...liveCompanyDescription,
+			...phoneDescription,
 		],
 	};
 }
