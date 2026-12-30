@@ -59,14 +59,14 @@ On self-hosted n8n: **Settings → Community Nodes → Install**, then enter `n8
 - **Get Similar** — similar companies and peers
 
 ### Account
-- **Get Balance** — your credit balance (auto-routes to the Enterprise balance for Enterprise keys)
+- **Get Balance** — your credit balance
 - **Get Tier** — your tier, per-minute rate limit, and neighbouring tiers
 
 ## Credentials
 
 You need a Renidly API key. Sign up at [renidly.com](https://renidly.com), then copy your key from **Workspace → API Keys**. The same key works for the Data, Live, and Email products.
 
-Both regular and **Enterprise** keys are supported. The node detects an Enterprise key (prefixed `enterprise-`) and routes balance reads to the Enterprise endpoint automatically.
+Both regular and **Enterprise** keys are supported.
 
 In n8n, create a **Renidly API** credential and paste the key. n8n verifies it against your account balance (this does not consume API credits).
 

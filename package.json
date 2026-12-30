@@ -1,6 +1,6 @@
 {
 	"name": "n8n-nodes-renidly",
-	"version": "0.2.0",
+	"version": "0.2.1",
 	"description": "n8n community node for Renidly — enrich, search, and verify B2B professional identities (people, companies, and business email) through the Renidly API.",
 	"license": "MIT",
 	"homepage": "https://renidly.com",

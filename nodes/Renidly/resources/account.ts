@@ -3,12 +3,6 @@ import { UNWRAP } from './shared';
 
 const show = { resource: ['account'] };
 
-// Enterprise keys read their balance from a different route. We detect the
-// "enterprise-" prefix on the key and route accordingly, so the same
-// operation works for both regular and Enterprise keys.
-const balanceUrl =
-	'={{$credentials.apiKey.startsWith("enterprise-") ? "/api/panel/credits/balance/k/enterprise/" : "/api/panel/credits/balance/k/"}}';
-
 export const accountDescription: INodeProperties[] = [
 	{
 		displayName: 'Operation',
@@ -21,10 +15,9 @@ export const accountDescription: INodeProperties[] = [
 				name: 'Get Balance',
 				value: 'balance',
 				action: 'Get the credit balance',
-				description:
-					'Get your current credit balance. Routes to the Enterprise balance automatically for Enterprise keys.',
+				description: 'Get your current credit balance',
 				routing: {
-					request: { method: 'GET', url: balanceUrl },
+					request: { method: 'GET', url: '/api/panel/credits/balance/k/' },
 					...UNWRAP,
 				},
 			},
