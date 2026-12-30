@@ -3,6 +3,7 @@
 	"nodeVersion": "1.0",
 	"codexVersion": "1.0",
 	"categories": ["Data & Storage", "Sales", "Marketing & Content"],
+	"alias": ["Enrichment", "Enrich", "Lead Enrichment", "Leads", "Email Finder", "Find Email", "Verify Email", "Email Verification", "Phone Number", "B2B Data"],
 	"resources": {
 		"credentialDocumentation": [
 			{
